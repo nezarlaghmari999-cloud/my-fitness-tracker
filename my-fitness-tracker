@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional 30-Day Fitness Tracker</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #f8fafc;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        /* Hero Text (Dual Language) */
+        .hero-title {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Form Controls */
+        .step {
+            display: none;
+            animation: slideUp 0.4s ease forwards;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #334155;
+            border-radius: 14px;
+            font-size: 16px;
+            color: #fff;
+            background: #1e293b;
+            outline: none;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        input:focus, select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        button:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard & Workout Section */
+        .workout-box {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 25px;
+            border-left: 6px solid #10b981;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .ar-text {
+            direction: rtl;
+            text-align: right;
+            font-family: Arial, sans-serif;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .en-text {
+            direction: ltr;
+            text-align: left;
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #334155;
+            margin: 15px 0;
+        }
+
+        /* Timer UI */
+        .timer-container {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 12px;
+        }
+
+        .timer-display {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ef4444;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        .btn-lock {
+            background: #475569;
+            color: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        .btn-lock:hover {
+            background: #475569;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Bilingual Catchy Header -->
+        <div id="headerArea">
+            <div class="hero-title">STOP GUESSING. START BUILDING.</div>
+            <div class="hero-subtitle">
+                توقف عن التخمين. ابدأ البناء الآن.<br>
+                Your 30-Day Elite Transformation Journey.
+            </div>
+        </div>
+
+        <form id="trackerForm" onsubmit="event.preventDefault();">
+            <!-- Step 1: Name -->
+            <div class="step active" id="step-1">
+                <label>WHO IS READY FOR TRANSFORMATION? / من جاهز للتغيير؟</label>
+                <input type="text" id="nameInput" placeholder="Enter your name / اكتب اسمك..." required>
+                <button type="button" onclick="nextStep(1, 2)">NEXT STEP</button>
+            </div>
+
+            <!-- Step 2: Height -->
+            <div class="step" id="step-2">
+                <label>WHAT IS YOUR HEIGHT? / كم طولك بالـ (CM)؟</label>
+                <input type="number" id="heightInput" placeholder="e.g., 180" required>
+                <button type="button" onclick="nextStep(2, 3)">NEXT STEP</button>
+            </div>
+
+            <!-- Step 3: Weight -->
+            <div class="step" id="step-3">
+                <label>WHAT IS YOUR WEIGHT? / كم وزنك بالـ (KG)؟</label>
+                <input type="number" id="weightInput" placeholder="e.g., 55" required>
+                <button type="button" onclick="nextStep(3, 4)">NEXT STEP</button>
+            </div>
+
+            <!-- Step 4: Goal -->
+            <div class="step" id="step-4">
+                <label>SELECT YOUR DESTINY / اختر هدفك النهائي</label>
+                <select id="goalInput">
+                    <option value="tadkheem">TADKHEEM / تضخيم العضلات 🏋️‍♂️</option>
+                    <option value="tancheef">TANCHEEF / تنشيف ودهون أقل ✂️</option>
+                </select>
+                <button type="button" style="background: #10b981;" onclick="startProgram()">GENERATE PROTOCOL</button>
+            </div>
+
+            <!-- Dashboard Stage -->
+            <div class="step" id="dashboard-stage">
+                <h2 id="userWelcome" style="margin-bottom: 20px; color: #10b981;"></h2>
+                
+                <div class="workout-box">
+                    <div class="ar-text" id="workoutArTitle" style="font-weight:700; color:#fff;"></div>
+                    <div class="ar-text" id="workoutArDesc"></div>
+                    <div class="divider"></div>
+                    <div class="en-text" id="workoutEnTitle" style="font-weight:700; color:#fff;"></div>
+                    <div class="en-text" id="workoutEnDesc"></div>
+                </div>
+
+                <!-- Next Day Trigger -->
+                <div style="margin-top: 25px;">
+                    <button type="button" id="nextDayBtn" onclick="completeDay()">COMPLETE DAY / إكمال اليوم</button>
+                </div>
+
+                <!-- Lock Timer Area -->
+                <div class="timer-container" id="timerArea" style="display: none;">
+                    <div style="font-size: 13px; color: #f87171;">NEXT DAY UNLOCKS IN / سيفتح اليوم التالي بعد:</div>
+                    <div class="timer-display" id="countdown">24:00:00</div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Database structured for exactly strict alternate 30 days logic (Sample tracking)
+        const workouts = {
+            tadkheem: {
+                ar: { title: "يوم الدفع: صدر، أكتاف، ترايسبس", desc: "تركيز كامل على الزيادة التدريجية في الأوزان. تمارين الضغط الماسية أو بالوزن + أكل عالي السعرات والبروتين." },
+                en: { title: "Push Day: Chest, Shoulders, Triceps", desc: "Focus completely on Progressive Overload. Heavy weighted or diamond push-ups, clean eating with calorie surplus." }
+            },
+            tancheef: {
+                ar: { title: "يوم الجزء العلوي وكارديو مكثف", desc: "فترات راحة قصيرة (30 ثانية). تكرارات عالية (12-15) مع 20 دقيقة كارديو HIIT لحرق الدهون." },
+                en: { title: "Upper Body & High Intensity Cardio", desc: "Short rest periods (30s). High volume repetitions (12-15) combined with 20 mins of HIIT cardio." }
+            },
+            rest: {
+                ar: { title: "يوم استشفاء عميق وإصلاح عضلي", desc: "بدون تمارين شاقة اليوم. ركز على النوم الكافي، شرب الماء، تمديد العضلات وتناول المغذيات." },
+                en: { title: "Strategic Deep Recovery Day", desc: "No heavy lifting today. Prioritize sleep quality, hydration, stretching, and optimal nutrition." }
+            }
+        };
+
+        let userData = JSON.parse(localStorage.getItem('fitness_user')) || null;
+        let currentDay = parseInt(localStorage.getItem('fitness_day')) || 1;
+        let unlockTime = parseInt(localStorage.getItem('fitness_unlock_time')) || 0;
+        let timerInterval;
+
+        // On Page Load Check
+        window.onload = function() {
+            if (userData) {
+                document.getElementById('headerArea').style.display = 'none';
+                showStep('dashboard-stage');
+                renderDay();
+                checkTimer();
+            }
+        };
+
+        function showStep(stepId) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById(stepId).classList.add('active');
+        }
+
+        function nextStep(current, next) {
+            const input = document.getElementById(`step-${current}`).querySelector('input');
+            if (input && !input.value.trim()) {
+                input.style.borderColor = '#ef4444';
+                return;
+            }
+            showStep(`step-${next}`);
+        }
+
+        function startProgram() {
+            userData = {
+                name: document.getElementById('nameInput').value,
+                height: document.getElementById('heightInput').value,
+                weight: document.getElementById('weightInput').value,
+                goal: document.getElementById('goalInput').value
+            };
+            localStorage.setItem('fitness_user', JSON.stringify(userData));
+            localStorage.setItem('fitness_day', currentDay);
+            
+            document.getElementById('headerArea').style.display = 'none';
+            showStep('dashboard-stage');
+            renderDay();
+        }
+
+        function renderDay() {
+            document.getElementById('userWelcome').innerText = `DAY ${currentDay} / اليوم ${currentDay}`;
+            
+            let todayWorkout;
+            // Routine rotation: Every 4th day is a rest day
+            if (currentDay % 4 === 0) {
+                todayWorkout = workouts.rest;
+            } else {
+                todayWorkout = workouts[userData.goal];
+            }
+
+            document.getElementById('workoutArTitle').innerText = todayWorkout.ar.title;
+            document.getElementById('workoutArDesc').innerText = todayWorkout.ar.desc;
+            document.getElementById('workoutEnTitle').innerText = todayWorkout.en.title;
+            document.getElementById('workoutEnDesc').innerText = todayWorkout.en.desc;
+        }
+
+        function completeDay() {
+            if (currentDay >= 30) {
+                alert("CONGRATULATIONS! You completed the 30 days challenge! 🎉 / مبروك! أكملت تحدي 30 يوماً!");
+                return;
+            }
+
+            // Set restriction timer for 24 hours from now
+            const twentyFourHours = 24 * 60 * 60 * 1000; 
+            // PRO TIP: for testing you can use 10 seconds: const twentyFourHours = 10 * 1000;
+            
+            unlockTime = Date.now() + twentyFourHours;
+            localStorage.setItem('fitness_unlock_time', unlockTime);
+
+            currentDay++;
+            localStorage.setItem('fitness_day', currentDay);
+
+            checkTimer();
+        }
+
+        function checkTimer() {
+            const now = Date.now();
+            if (unlockTime && now < unlockTime) {
+                // Lock the UI
+                const btn = document.getElementById('nextDayBtn');
+                btn.disabled = true;
+                btn.className = "btn-lock";
+                btn.innerText = "LOCKED / مغلق";
+                document.getElementById('timerArea').style.display = 'block';
+
+                clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    const timeLeft = unlockTime - Date.now();
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        unlockTime = 0;
+                        localStorage.removeItem('fitness_unlock_time');
+                        
+                        // Unlock UI
+                        btn.disabled = false;
+                        btn.className = "";
+                        btn.innerText = "COMPLETE DAY / إكمال اليوم";
+                        document.getElementById('timerArea').style.display = 'none';
+                        renderDay();
+                    } else {
+                        // Format Timer Display
+                        let hours = Math.floor((timeLeft / (1000 * 60 * 60)) % 24);
+                        let minutes = Math.floor((timeLeft / (1000 * 60)) % 60);
+                        let seconds = Math.floor((timeLeft / 1000) % 60);
+
+                        hours = (hours < 10) ? "0" + hours : hours;
+                        minutes = (minutes < 10) ? "0" + minutes : minutes;
+                        seconds = (seconds < 10) ? "0" + seconds : seconds;
+
+                        document.getElementById('countdown').innerText = `${hours}:${minutes}:${seconds}`;
+                    }
+                }, 1000);
+            } else {
+                renderDay();
+            }
+        }
+    </script>
+</body>
+</html>
